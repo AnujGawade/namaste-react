@@ -1,11 +1,12 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import Header from './components/Header';
-import Body from './components/Body';
-import About from './components/About';
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
-import Contact from './components/Contact';
-import Error from './components/Error';
+import React from "react";
+import { createRoot } from "react-dom/client";
+import Header from "./components/Header";
+import Body from "./components/Body";
+import About from "./components/About";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import Contact from "./components/Contact";
+import Error from "./components/Error";
+import RestaurantMenu from "./components/RestaurantMenu";
 
 const AppLayout = () => {
   return (
@@ -19,26 +20,30 @@ const AppLayout = () => {
 const appRouter = () =>
   createBrowserRouter([
     {
-      path: '/',
+      path: "/",
       element: <AppLayout />,
       children: [
         {
-          path: '/',
+          path: "/",
           element: <Body />,
         },
         {
-          path: '/about',
+          path: "/about",
           element: <About />,
         },
         {
-          path: '/contact',
+          path: "/contact",
           element: <Contact />,
+        },
+        {
+          path: "/restaurants/:id",
+          element: <RestaurantMenu />,
         },
       ],
       errorElement: <Error />,
     },
   ]);
 
-const root = createRoot(document.getElementById('root'));
+const root = createRoot(document.getElementById("root"));
 
 root.render(<RouterProvider router={appRouter()} />);

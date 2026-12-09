@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { LOGO_URL } from '../utils/constants';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { LOGO_URL } from "../utils/constants";
+import { Link } from "react-router-dom";
 
 const Header = () => {
-  const [btnName, setBtnName] = useState('Login');
-  console.log('Header rendered');
+  const [btnName, setBtnName] = useState("Login");
+  console.log("Header rendered");
 
   useEffect(() => {
-    console.log('useEffect rendered');
+    console.log("useEffect rendered");
   }, []);
 
   return (
@@ -17,8 +17,12 @@ const Header = () => {
       </div>
       <div className="nav">
         <ul className="nav-items">
-          <li>Home</li>
-          <li>Contact Us</li>
+          <li>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/contact">Contact Us</Link>
+          </li>
           <li>
             {/* <a href="/about">About Us</a> Not good Instead use below */}
           </li>
@@ -28,7 +32,7 @@ const Header = () => {
           <li>Cart</li>
           <button
             onClick={() => {
-              btnName === 'Login' ? setBtnName('Logout') : setBtnName('Login');
+              btnName === "Login" ? setBtnName("Logout") : setBtnName("Login");
             }}
           >
             {btnName}

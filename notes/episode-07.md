@@ -1,3 +1,7 @@
+# Single Page Applications
+
+It is one page just the component getting interchanged via `client side routing`.
+
 # Part 1 - useEffect()
 
 ### useEffect
@@ -23,7 +27,7 @@ useEffect(() => {}, []);
 
 ```javascript
 useEffect(() => {
-  console.log('Runs on every render');
+  console.log("Runs on every render");
 });
 ```
 
@@ -31,7 +35,7 @@ useEffect(() => {
 
 ```javascript
 useEffect(() => {
-  console.log('Runs only once');
+  console.log("Runs only once");
 }, []);
 ```
 
@@ -39,7 +43,7 @@ useEffect(() => {
 
 ```javascript
 useEffect(() => {
-  console.log('Runs when count changes');
+  console.log("Runs when count changes");
 }, [count]);
 ```
 
@@ -75,10 +79,24 @@ We use:
 
 ---
 
+## Previously we used to render the AppLayout directly
+
+```javascript
+root.render(<AppLayout />);
+```
+
+## But now instead of giving AppLayout directly we will provide the appRouter configuration to the RouterProvider.
+
+```javascript
+root.render(<RouterProvider router={appRouter()}>)
+```
+
+We can either pass `appRouter()` or just `appRouter`
+
 ## ⚠️ Handling Unknown Routes (Error Page)
 
 👉 Problem:
-If a user enters a route that is not defined → React throws an error
+If a user enters a route that is not defined → React throws an error.
 
 ---
 
@@ -107,7 +125,7 @@ Prevents default error page
 ### 🔥 Example
 
 ```javascript
-import { useRouteError } from 'react-router-dom';
+import { useRouteError } from "react-router-dom";
 
 const Error = () => {
   const err = useRouteError();
@@ -161,16 +179,16 @@ const AppLayout = () => {
 ```javascript
 const appRouter = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <AppLayout />,
     errorElement: <Error />,
     children: [
       {
-        path: '/',
+        path: "/",
         element: <Body />,
       },
       {
-        path: '/about',
+        path: "/about",
         element: <About />,
       },
     ],
@@ -210,7 +228,7 @@ Outlet → renders child component
 👉 Provided by react-router-dom
 
 ```javascript
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 <Link to="/about">About</Link>;
 ```
@@ -228,3 +246,34 @@ import { Link } from 'react-router-dom';
 - React Router intercepts it
 - Only required component is rendered
 - No full refresh happens
+
+## There are two types of routing that we can have in our Web Applications.
+
+1. Server Side Routing
+2. Client Side Routing
+
+### Server Side Routing
+
+In Server-Side Routing, when a user navigates to a different URL, the browser sends a request to the server.
+
+The server processes the request, generates the HTML page, and sends the complete HTML response back to the browser.
+
+Here:
+
+- User visits / → Server sends Home Page HTML.
+- User visits /about → Server sends About Page HTML.
+- Each navigation requires a new HTTP request and HTML response.
+
+### Client Side Routing
+
+In Client-Side Routing, the browser handles navigation using JavaScript without requesting a completely new HTML document for every route.
+
+The application usually loads once, and JavaScript dynamically changes the displayed component based on the URL.
+
+Here:
+
+- Clicking Home displays the Home component.
+- Clicking About displays the About component.
+- React Router handles navigation in the browser.
+- The browser does not reload the entire HTML document.
+
