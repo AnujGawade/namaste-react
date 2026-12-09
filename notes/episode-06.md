@@ -4,7 +4,7 @@
 
 In the past, we used to build large applications where everything was bundled together.
 
-- Imagine building an entire application where all the code - API's, database connections, backend, authenticaion even notification services - reside in one massive project with single code bse.
+- Imagine building an entire application where all the code - API's, database connections, backend, authenticaion even notification services - reside in one massive project with single code base.
 - This method of development where all the teams work on a single code base is known as `Monolith Architecture`.
 - In this all the teams works in the same project, everybody used to **work on the same repository**.
 

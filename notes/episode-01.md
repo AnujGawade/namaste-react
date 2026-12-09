@@ -13,10 +13,10 @@ Browser directly understands HTML and renders it.
 We can create elements using JavaScript.
 
 ```javascript
-const heading = document.createElement('h1');
-heading.innerHTML = 'Hello World';
+const heading = document.createElement("h1");
+heading.innerHTML = "Hello World";
 
-const root = document.getElementById('root');
+const root = document.getElementById("root");
 root.appendChild(heading);
 ```
 
@@ -42,7 +42,7 @@ React.createElement(type, props, children);
 - **Children** → What goes inside the element
 
 ```javascript
-const heading = React.createElement('h1', { id: 'title' }, 'Hello React');
+const heading = React.createElement("h1", { id: "title" }, "Hello React");
 ```
 
 ## ⚠️ Important Concept
@@ -62,7 +62,7 @@ console.log(heading); // Object
 Before rendering, we need to create a root:
 
 ```javascript
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 ```
 
 ### 🔑 Why?
@@ -130,12 +130,12 @@ We use nested `React.createElement()` calls.
 
 ```js
 const parent = React.createElement(
-  'div',
-  { id: 'parent' },
+  "div",
+  { id: "parent" },
   React.createElement(
-    'div',
-    { id: 'child' },
-    React.createElement('h1', {}, "I'm an h1 tag"),
+    "div",
+    { id: "child" },
+    React.createElement("h1", {}, "I'm an h1 tag"),
   ),
 );
 ```
@@ -169,7 +169,7 @@ React.createElement("div", { id: "child" }, ...)
 ### 3️⃣ Create h1 Tag
 
 ```js
-React.createElement('h1', {}, "I'm an h1 tag");
+React.createElement("h1", {}, "I'm an h1 tag");
 ```
 
 - No attributes → {}
@@ -190,7 +190,7 @@ h1 Tag
 ## 📌 Rendering to DOM
 
 ```js
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(parent);
 ```
 
@@ -221,11 +221,11 @@ root.render(parent);
 
 ```js
 const parent = React.createElement(
-  'div',
-  { id: 'parent' },
-  React.createElement('div', { id: 'child' }, [
-    React.createElement('h1', {}, "I'm an h1 tag"),
-    React.createElement('h2', {}, "I'm an h2 tag"),
+  "div",
+  { id: "parent" },
+  React.createElement("div", { id: "child" }, [
+    React.createElement("h1", {}, "I'm an h1 tag"),
+    React.createElement("h2", {}, "I'm an h2 tag"),
   ]),
 );
 ```
@@ -271,14 +271,14 @@ But, what if we want to create a structure like below:
 We use nested `React.createElement()` calls.
 
 ```js
-const parent = React.createElement('div', { id: 'parent' }, [
-  React.createElement('div', { id: 'child1' }, [
-    React.createElement('h1', {}, "I'm an h1 tag"),
-    React.createElement('h2', {}, "I'm an h2 tag"),
+const parent = React.createElement("div", { id: "parent" }, [
+  React.createElement("div", { id: "child1" }, [
+    React.createElement("h1", {}, "I'm an h1 tag"),
+    React.createElement("h2", {}, "I'm an h2 tag"),
   ]),
-  React.createElement('div', { id: 'child2' }, [
-    React.createElement('h1', {}, "I'm an h1 tag"),
-    React.createElement('h2', {}, "I'm an h2 tag"),
+  React.createElement("div", { id: "child2" }, [
+    React.createElement("h1", {}, "I'm an h1 tag"),
+    React.createElement("h2", {}, "I'm an h2 tag"),
   ]),
 ]);
 ```
