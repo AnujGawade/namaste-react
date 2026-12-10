@@ -277,3 +277,28 @@ Here:
 - React Router handles navigation in the browser.
 - The browser does not reload the entire HTML document.
 
+## GraphQL
+
+If you go through swiggy api then the response is so so much complex that it is hard really hard.
+
+GraphQL helps you with dealing with overfetching, so that load only data that is required on the page.
+
+## useParams()
+
+Gives us what is being passed as param from the url.
+
+```javascript
+const params = useParams();
+
+console.log(params);
+```
+
+```json
+{ "resId": "229" }
+```
+
+The response we get when we console the params is object. So that's why whenver we try to get the `id` from the params we do:
+
+```javascript
+const { resId } = useParams;
+```

@@ -1,21 +1,17 @@
 import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import { useParams } from "react-router-dom";
+import { MENU_API_URL } from "../utils/constants";
 
 const RestaurantMenu = () => {
+  const { resId } = useParams();
   const [resInfo, setResInfo] = useState(null);
 
   const fetchMenu = async () => {
     try {
-      const response = await fetch(
-        "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=19.191702245441736&lng=72.95465285714&restaurantId=640288&catalog_qa=undefined&submitAction=ENTER",
-      );
+      const response = await fetch(MENU_API_URL + resId);
 
-      console.log("Status:", response.status);
-      console.log("Headers:", [...response.headers.entries()]);
-
-      const responseText = await response.text();
-
-      const json = JSON.parse(responseText);
+      const json = JSON.parse(response);
       setResInfo(json.data);
     } catch (error) {
       console.error("Error fetching menu:", error);
@@ -29,14 +25,25 @@ const RestaurantMenu = () => {
   const { name, cuisines, costForTwoMessage } =
     resInfo?.cards[0]?.card?.card?.info;
 
-  return resInfo === null ? (
-    <Shimmer />
-  ) : (
+  const { itemCards } =
+    resInfo?.cards[2]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1]?.card?.card;
+
+  if (resInfo === null) return <Shimmer />;
+
+  return (
     <div className="menu">
-      <h1>{name}</h1>
+      <h1>{name.name}</h1>
       <h3>{cuisines.join(",")}</h3>
       <h3>{costForTwoMessage}</h3>
       <h2>Menu</h2>
+      <ol>
+        {itemCards.map((card) => {
+          <li key={card._id}>
+            {card?.card?.info?.name} -{"Rs."}
+            {card?.card?.info?.price || card?.card?.info?.defaultPrice}
+          </li>;
+        })}
+      </ol>
     </div>
   );
 };

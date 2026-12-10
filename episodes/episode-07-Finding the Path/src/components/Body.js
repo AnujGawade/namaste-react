@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
-import RestaurantData from '../utils/mockData';
-import RestaurantCard from './RestaurantCard';
-import Shimmer from './Shimmer';
+import { useEffect, useState } from "react";
+import RestaurantData from "../utils/mockData";
+import RestaurantCard from "./RestaurantCard";
+import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
-  const [searchText, setSearchText] = useState('');
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     fetchData();
@@ -14,7 +15,7 @@ const Body = () => {
 
   const fetchData = async () => {
     const data = await fetch(
-      'https://www.swiggy.com/dapi/restaurants/list/v5?lat=19.07480&lng=72.88560&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING',
+      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=19.07480&lng=72.88560&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING",
     );
 
     const json = await data.json();
@@ -64,7 +65,9 @@ const Body = () => {
       </div>
       <div className="restaurant-container">
         {filteredRestaurants?.map((item) => (
-          <RestaurantCard key={item.info.id} data={item.info} />
+          <Link key={item.info.id} to={"/restaurants/" + item.info.id}>
+            <RestaurantCard data={item.info} />
+          </Link>
         ))}
       </div>
     </div>
