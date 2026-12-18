@@ -310,6 +310,51 @@ The React LifeCycle has two phases for all three Mounting, Updating and Unmounti
 And this happens for every child, every parent and every component in React.
 ```
 
-## How to make an API call in Class-based Component
+React also provides the `componentDidUnmount()`. `componentDidUnmount()` is called just before the component is unmouting.
 
+`If you think that componentDidMount() === useEffect()`. Is it really? No
+Never compare both of them.
 
+### - If we don't add dependency array in useEffect(), What will happen?
+
+--> The answer is that it will called on every render.
+
+### - Now, things are different in class based components.
+
+After first render `componentDidMount()` is called and after every subsequent render the it is **updated** not **mounted**.
+
+### - If we don't add anything in dependency array [] in useEffect(), What will happen?
+
+--> Then it is called called once on initial Render.
+
+### - If we add a state variable in dependency array in useEffect(), What will happen?
+
+--> Then whenever the value of the state variable changes then it is called.
+
+**Now what if I want to do the same thing in Class-based component.**
+
+In Class-based components, there is one method which is called after every render. `componentDidUpdate()`
+
+Previously, what we used to do is
+
+```javascript
+componentDidUpdate(prevState, prevProps) {
+  if(this.state.count !== prevState.count) {
+    // code
+  }
+}
+```
+
+if two states:-
+
+```javascript
+componentDidUpdate(prevState, prevProps) {
+  if(this.state.count !== prevState.count || this.state.count !== prevState.count ) {
+    // code
+  }
+}
+```
+
+### Use Case of componentWillUnmount()
+
+componentWillUnmount() is called when we are leaving/changing the page. When we are leaving the page we have lots of things that we need to clear.
