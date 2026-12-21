@@ -28,6 +28,9 @@ const Header = () => {
           <li>
             <Link to="/about">About Us</Link>
           </li>
+          <li>
+            <Link to="/grocery">Grocery</Link>
+          </li>
           <li>Cart</li>
           <button
             onClick={() => {
