@@ -12,25 +12,21 @@ const RestaurantCard = ({ data }) => {
   } = data;
 
   return (
-    <div className="restaurant-card">
+    <div className="m-4 p-4 w-[250px] rounded-lg bg-gray-100 hover:bg-gray-200">
       <img
-        className="restaurant-logo"
+        className="rounded-sm"
         src={IMG_URL + cloudinaryImageId}
         alt={name}
       />
 
       <div className="restaurant-details">
-        <div className="top-row">
-          <h3 className="name">{name}</h3>
-          <span className="rating">{avgRating} ⭐</span>
-        </div>
+        <h3 className="font-bold py-4 text-lg">{name}</h3>
+        <span className="rating">{avgRating} ⭐</span>
 
         <p className="cuisines">{cuisines.join(', ')}</p>
 
-        <div className="meta">
-          <span>{costForTwo}</span>
-          <span>{sla.deliveryTime} mins</span>
-        </div>
+        <span>{costForTwo}</span>
+        <span>{sla.deliveryTime} mins</span>
 
         <p>{areaName}</p>
       </div>

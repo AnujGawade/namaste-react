@@ -1,46 +1,50 @@
-import { useEffect, useState } from "react";
-import { LOGO_URL } from "../utils/constants";
-import { Link, useNavigate } from "react-router-dom";
-import useOnlineStatus from "../utils/useOnlineStatus";
+import { useEffect, useState } from 'react';
+import { LOGO_URL } from '../utils/constants';
+import { Link, useNavigate } from 'react-router-dom';
+import useOnlineStatus from '../utils/useOnlineStatus';
 
 const Header = () => {
-  const [btnName, setBtnName] = useState("Login");
+  const [btnName, setBtnName] = useState('Login');
   const navigate = useNavigate();
 
   const onlineStatus = useOnlineStatus();
 
   return (
-    <div className="flex justify-between items-center gap-3">
+    <div className="flex justify-between bg-pink-100 shadow-lg sm:bg-yellow-100 lg:bg-green-100">
       <div className="logo-container">
         <img
-          className="w-48 cursor-pointer"
-          onClick={() => navigate("/")}
+          className="w-56 cursor-pointer"
+          onClick={() => navigate('/')}
           src={LOGO_URL}
         />
       </div>
-      <div className="px-5">
-        <ul className="flex items-center justify-between gap-5">
-          <li>Online Status: {onlineStatus ? "✅" : "❌"}</li>
-          <li className="cursor-pointer">
+      <div className="flex items-center">
+        <ul className="flex p-4 m-4">
+          <li className="px-4">Online Status: {onlineStatus ? '✅' : '❌'}</li>
+          <li className="px-4 cursor-pointer">
             <Link to="/">Home</Link>
           </li>
-          <li className="cursor-pointer">
+          <li className="px-4 cursor-pointer">
             <Link to="/contact">Contact Us</Link>
           </li>
-          <li className="cursor-pointer">
+          <li className="px-4 cursor-pointer">
             <Link to="/about">About Us</Link>
           </li>
-          <li className="cursor-pointer">
+          <li className="px-4 cursor-pointer">
             <Link to="/grocery">Grocery</Link>
           </li>
-          <button
-            className="border rounded-md p-2"
-            onClick={() => {
-              btnName === "Login" ? setBtnName("Logout") : setBtnName("Login");
-            }}
-          >
-            {btnName}
-          </button>
+          <li className="px-4">
+            <button
+              className="border rounded-md"
+              onClick={() => {
+                btnName === 'Login'
+                  ? setBtnName('Logout')
+                  : setBtnName('Login');
+              }}
+            >
+              {btnName}
+            </button>
+          </li>
         </ul>
       </div>
     </div>

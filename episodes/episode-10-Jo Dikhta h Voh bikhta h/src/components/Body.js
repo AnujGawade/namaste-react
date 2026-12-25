@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import RestaurantCard from './RestaurantCard';
 import Shimmer from './Shimmer';
 import { Link } from 'react-router-dom';
@@ -28,39 +27,44 @@ const Body = () => {
   return listOfRestaurants.length === 0 ? (
     <Shimmer />
   ) : (
-    <div className="body">
-      <div className="filter">
-        <input
-          type="text"
-          className="search-box"
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-        />
-        <button
-          onClick={() => {
-            const filtered = listOfRestaurants.filter((res) =>
-              res.info.name.toLowerCase().includes(searchText?.toLowerCase()),
-            );
+    <div className="">
+      <div className="flex items-center">
+        <div className="m-4 p-4">
+          <input
+            type="text"
+            className="border-solid border-black"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+          />
+          <button
+            className="px-4 py-2 bg-green-100 m-4 rounded-lg"
+            onClick={() => {
+              const filtered = listOfRestaurants.filter((res) =>
+                res.info.name.toLowerCase().includes(searchText?.toLowerCase()),
+              );
 
-            setFilteredRestaurants(filtered);
-          }}
-        >
-          Search
-        </button>
-        <button
-          className="filter-btn"
-          onClick={() => {
-            const filtered = listOfRestaurants.filter(
-              (item) => item.info.avgRating > 4,
-            );
+              setFilteredRestaurants(filtered);
+            }}
+          >
+            Search
+          </button>
+        </div>
+        <div className="m-4 p-4">
+          <button
+            className="px-4 py-2 bg-gray-100  rounded-lg"
+            onClick={() => {
+              const filtered = listOfRestaurants.filter(
+                (item) => item.info.avgRating > 4,
+              );
 
-            setFilteredRestaurants(filtered);
-          }}
-        >
-          Top Restaurants
-        </button>
+              setFilteredRestaurants(filtered);
+            }}
+          >
+            Top Restaurants
+          </button>
+        </div>
       </div>
-      <div className="restaurant-container">
+      <div className="flex flex-wrap">
         {filteredRestaurants?.map((item) => (
           <Link key={item.info.id} to={'/restaurants/' + item.info.id}>
             <RestaurantCard data={item.info} />
