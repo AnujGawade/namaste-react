@@ -37,3 +37,58 @@ A pure function:
 A HOC should therefore wrap or compose the original component rather than modifying the original component itself.
 
 > **Key takeaway:** A Higher-Order Component is a JavaScript function that receives a component, enhances it, and returns a new component without modifying the original one.
+
+All the React Applications are made up of two layers:
+
+1. UI Layer - JSX Part
+2. Data Layer - Consists of State, Props, Local Variables, Whatever data we have in our Application.
+
+> **The UI Layer is powered by data layer** - Major Part is handling Data Layer.
+
+### Lifting the State
+
+# Lifting the State
+
+## Lifting State Up
+
+Suppose an interviewer asks you to build an **accordion component** where opening one accordion automatically closes all the other accordions.
+
+Previously, in our application, each `RestaurantCategory` component controlled its own opening and closing behavior. Every category had its own `showItems` state variable.
+
+This meant that each category could open or close independently. The parent component did not know which category was currently open.
+
+To make sure that **only one accordion can be open at a time**, we lift the state up:
+
+1. Remove the `showItems` state variable from each `RestaurantCategory` component.
+2. Move that state to the parent component, `RestaurantMenu`.
+3. Let `RestaurantMenu` decide which category is currently open.
+4. Pass the required state and event handler down to each `RestaurantCategory` through props.
+
+Now, when one category opens, the parent updates the state. The other categories receive the updated value and close automatically.
+
+**Key idea:** Lifting state up means moving state from a child component to its closest common parent so that multiple components can share and coordinate that state.
+
+## Controlled and Uncontrolled Components
+
+### Controlled Components
+
+**Controlled components are controlled by their parent component.**
+
+- They receive their value or state through props.
+- The parent decides what should be displayed.
+- They notify the parent about user interactions through callback props.
+- They do not independently own the state that controls the behavior in question.
+
+In our accordion example, `RestaurantCategory` is controlled because `RestaurantMenu` decides which category is open.
+
+### Uncontrolled Components
+
+**Uncontrolled components manage their own state.**
+
+- They maintain their own state internally.
+- The parent does not directly control that state.
+- Each component can manage its behavior independently.
+
+In the original accordion implementation, each `RestaurantCategory` was uncontrolled with respect to its open/closed state because it managed its own `showItems` state.
+
+> **Interview takeaway:** Lifting state up is the process of moving shared state to a common parent. It allows the parent to coordinate multiple child components. A component is controlled when its parent supplies and manages the state that determines its behavior; it is uncontrolled when it manages that state internally.

@@ -1,7 +1,7 @@
 import { MENU_API_URL } from './constants';
 import { useState, useEffect } from 'react';
 
-const useRestaurantMenu = (resId) => {
+const useRestaurantMenu = (id) => {
   const [resInfo, setResInfo] = useState(null);
 
   useEffect(() => {
@@ -9,11 +9,14 @@ const useRestaurantMenu = (resId) => {
     setResInfo(null);
 
     fetchMenu();
-  }, [resId]);
+  }, [id]);
 
   const fetchMenu = async () => {
     try {
-      const response = await fetch(MENU_API_URL + resId);
+      const response = await fetch(
+        `https://www.zomato.com/webroutes/getPage?page_url=/mumbai/la-pinoz-pizza-matunga-east/order&location=&isMobile=0
+`,
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP Error: ${response.status}`);
