@@ -92,3 +92,23 @@ In our accordion example, `RestaurantCategory` is controlled because `Restaurant
 In the original accordion implementation, each `RestaurantCategory` was uncontrolled with respect to its open/closed state because it managed its own `showItems` state.
 
 > **Interview takeaway:** Lifting state up is the process of moving shared state to a common parent. It allows the parent to coordinate multiple child components. A component is controlled when its parent supplies and manages the state that determines its behavior; it is uncontrolled when it manages that state internally.
+
+### Props Drilling
+
+React is `One-way Data Stream`, means data is passed from parents to children and then children to their children.
+
+Example:
+
+- Suppose in our application we have to pass dummy variable data from `RestaurantMenu` to `ItemList` component.
+
+```javascript
+const dummy = 'Dummy Data';
+```
+
+- So I cannot directly pass the data from `RestaurantMenu` to `ItemList` right?
+- So instead we pass the dummy from `RestaurantMenu` to `RestaurantCategory` and then to `ItemList` component.
+- Now this is a simple usecase, Suppose we have a big react project where we pass data from parent components to there childrens and so on so forth.
+- It becomes quiet complicated. It's not a good way.
+- This Concept is known as `Prop Drilling`. The problem of passing `props`.
+- But Now Suppose I have some data somewhere which I have to access somewhere else. How can we do it?
+- Here, `React Context` comes in place(`useContext`).
