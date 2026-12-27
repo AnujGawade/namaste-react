@@ -112,3 +112,46 @@ const dummy = 'Dummy Data';
 - This Concept is known as `Prop Drilling`. The problem of passing `props`.
 - But Now Suppose I have some data somewhere which I have to access somewhere else. How can we do it?
 - Here, `React Context` comes in place(`useContext`).
+- Context also solves the problem of Props Drilling. If we had a central store where we can keep the data, we don't need to drill down the props now. Now We can access the data anywhere.
+
+### How we can create a `Context` in React?
+
+```javascript
+import { createContext } from 'react';
+
+const UserContext = createContext({
+  loggedInUser: 'Default User',
+});
+
+export default UserContext;
+```
+
+- The Question comes our head is : Can we keep all our data in context. Then If we keep all the data inside context then we don't have to pass in props right?
+- But that is not the case, `Only the data that we can use at multiple places or we feel like it can be used in multiple places that is where we will use Context.`
+
+### How can we access the Context in Class based Components?
+
+- As you know we don't have hooks in the Class Based Components. So we can't use `useContext` hook in them.Then How can we access the context in it.
+
+```javascript
+<UserContext.Consumer>{(data) => console.log(data)}</UserContext.Consumer>
+```
+
+**Now What If we want to not use the default value but if I logged In as a user in my app. How can I modify this context default value**
+
+In our Root file we will import the context like <UserContext.Provider> and pass the value that we need to update.
+
+```javascript
+return (
+  <UserContext.Provider value={{ loggedInUser: userInfo }}>
+    <div className="app">
+      <Header />
+      <Outlet />
+    </div>
+  </UserContext.Provider>
+);
+```
+
+- I have got my context and I am providing a new value to it and I am passing/providing it to my whole app.
+
+### The Context is So powerful that it also updates the state if it is used in the lazy loaded components

@@ -3,9 +3,12 @@ import Shimmer from './Shimmer';
 import { Link } from 'react-router-dom';
 import useOnlineStatus from '../utils/useOnlineStatus';
 import useRestaurantData from '../utils/useRestaurantData';
+import { useContext } from 'react';
+import UserContext from '../utils/UserContext';
 
 const Body = () => {
   const onlineStatus = useOnlineStatus();
+  const { setUserName, loggedInUser } = useContext(UserContext);
 
   const RestaurantCardPromoted = WithPromotedLabel(RestaurantCard);
 
@@ -35,7 +38,7 @@ const Body = () => {
         <div className="m-4 p-4">
           <input
             type="text"
-            className="border-solid border-black"
+            className="border border-black"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
           />
@@ -52,20 +55,29 @@ const Body = () => {
             Search
           </button>
         </div>
-        <div className="m-4 p-4">
-          <button
-            className="px-4 py-2 bg-gray-100 rounded-lg"
-            onClick={() => {
-              const filtered = listOfRestaurants.filter(
-                (item) => item.info.avgRating > 4,
-              );
+      </div>
+      <div className="m-4 p-4">
+        <button
+          className="px-4 py-2 bg-gray-100 rounded-lg"
+          onClick={() => {
+            const filtered = listOfRestaurants.filter(
+              (item) => item.info.avgRating > 4,
+            );
 
-              setFilteredRestaurants(filtered);
-            }}
-          >
-            Top Restaurants
-          </button>
-        </div>
+            setFilteredRestaurants(filtered);
+          }}
+        >
+          Top Restaurants
+        </button>
+      </div>
+      <div className="m-4 p-4">
+        <label>UserName: </label>
+        <input
+          type="text"
+          className="border border-black p-2"
+          value={loggedInUser}
+          onChange={(e) => setUserName(e.target.value)} 
+        />
       </div>
       <div className="flex flex-wrap">
         {filteredRestaurants?.map((item) => (

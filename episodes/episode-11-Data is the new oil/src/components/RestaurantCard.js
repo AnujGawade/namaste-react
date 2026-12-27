@@ -1,4 +1,6 @@
 import { IMG_URL } from '../utils/constants';
+import { useContext } from 'react';
+import UserContext from '../utils/UserContext';
 
 const RestaurantCard = ({ data }) => {
   const {
@@ -10,6 +12,8 @@ const RestaurantCard = ({ data }) => {
     sla,
     areaName,
   } = data;
+
+  const { loggedInUser } = useContext(UserContext);
 
   return (
     <div className="m-4 p-4 w-[250px] rounded-lg bg-gray-100 hover:bg-gray-200">
@@ -29,6 +33,8 @@ const RestaurantCard = ({ data }) => {
         <span>{sla.deliveryTime} mins</span>
 
         <p>{areaName}</p>
+
+        <p>User: {loggedInUser}</p>
       </div>
     </div>
   );
