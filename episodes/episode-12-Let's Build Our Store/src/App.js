@@ -1,63 +1,67 @@
-import { lazy } from 'react';
-import { Suspense, useState, useEffect } from 'react';
-import { createRoot } from 'react-dom/client';
-import Header from './components/Header';
-import Body from './components/Body';
-import About from './components/About';
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
-import Contact from './components/Contact';
-import Error from './components/Error';
-import RestaurantMenu from './components/RestaurantMenu';
-import Shimmer from './components/Shimmer';
+import { lazy } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import Header from "./components/Header";
+import Body from "./components/Body";
+import About from "./components/About";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import Contact from "./components/Contact";
+import Error from "./components/Error";
+import RestaurantMenu from "./components/RestaurantMenu";
+import Shimmer from "./components/Shimmer";
 // import Grocery from './components/Grocery';
-import UserContext from './utils/UserContext';
+import UserContext from "./utils/UserContext";
+import { Provider } from "react-redux";
+import appStore from "./utils/appStore";
 
-const Grocery = lazy(() => import('./components/Grocery'));
+const Grocery = lazy(() => import("./components/Grocery"));
 
 const AppLayout = () => {
   const [userName, setUserName] = useState(null);
 
   useEffect(() => {
     const data = {
-      name: 'Anuj Gawade',
+      name: "Anuj Gawade",
     };
     setUserName(data.name);
   }, []);
 
   return (
-    <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
-      <div className="app">
-        <Header />
-        <Outlet />
-      </div>
-    </UserContext.Provider>
+    <Provider store={appStore}>
+      <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+        <div className="app">
+          <Header />
+          <Outlet />
+        </div>
+      </UserContext.Provider>
+    </Provider>
   );
 };
 
 const appRouter = () =>
   createBrowserRouter([
     {
-      path: '/',
+      path: "/",
       element: <AppLayout />,
       children: [
         {
-          path: '/',
+          path: "/",
           element: <Body />,
         },
         {
-          path: '/about',
+          path: "/about",
           element: <About />,
         },
         {
-          path: '/contact',
+          path: "/contact",
           element: <Contact />,
         },
         {
-          path: '/restaurants/:id',
+          path: "/restaurants/:id",
           element: <RestaurantMenu />,
         },
         {
-          path: '/grocery',
+          path: "/grocery",
           element: (
             <Suspense fallback={<Shimmer />}>
               <Grocery />
@@ -69,6 +73,6 @@ const appRouter = () =>
     },
   ]);
 
-const root = createRoot(document.getElementById('root'));
+const root = createRoot(document.getElementById("root"));
 
 root.render(<RouterProvider router={appRouter()} />);

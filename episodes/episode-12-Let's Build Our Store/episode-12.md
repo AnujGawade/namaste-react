@@ -1,4 +1,4 @@
-# Redux
+# Redux Toolkit
 
 - First of All, React and Redux are seperate libraries, redux offers `State Management` and does not need to be a react application itself, it works with other libraries and framework as well.
 - **Redux is not mandatory in our Application.**
@@ -47,10 +47,10 @@ We can't directly add data to the cardSlice, redux says that you cannot modify y
 
 ### Write the data
 
-- When we click on `Add to Cart` button it `dispatches` an `action`.
+- When we click on `Add to Cart` button, it `dispatches` an `action`.
 - After dispatching an action, it calls a `function` and this function modifies the card.
 
-`button` --> `dispatch(action)` --> `functions` --> `updates the redux/slice`
+`button` --> `dispatch(action)` --> `function` --> `updates the redux/slice`
 
 - What is this function that is modifying the slice, what is this function actually? This function is known as `reducer`.
 - When you hit the add button, it dispatches an action which calls the reducer function which modifies/updates the slice of our redux store.
@@ -58,8 +58,95 @@ We can't directly add data to the cardSlice, redux says that you cannot modify y
 ### To read the data
 
 - Now, how can we get the data from the redux store/slice into our cart page.
-- For that, we use soemthing known as `selector`.
+- For that, we use something known as `selector`.
 - This Selector will give us data from our slice to our react component.
-- When we use selector, so this phenomenon is known as `subscribing to the store`. 
+- When we use selector, this phenomenon is known as `subscribing to the store`.
 - Now `subscribing to the store` means it is in sync with my redux store, meaning if the data inside my store changes my react component will update automatically.
 
+`redux/slice` --> `useSelector` --> `react component`
+
+# Steps
+
+- Install Redux Toolkit(@reduxjs/toolkit) and react-redux
+- Build Our Store
+- Connect our store to our app
+- Build a CartSlice
+- dispatch(action)
+- Selector
+
+### Difference between Redux Toolkit and React-Redux
+
+1. Redux Toolkit (RTK)
+   Redux Toolkit is the official, recommended way to write Redux logic. It simplifies Redux development.
+
+It helps us with:
+
+- Creating a Redux store using configureStore().
+- Creating slices using createSlice().
+- Defining reducers and actions.
+- Handling asynchronous logic using createAsyncThunk().
+
+2. React-Redux
+   React-Redux is the bridge between Redux and React.
+
+It allows React components to interact with the Redux store.
+
+It provides:
+
+- Provider – Makes the Redux store available to React components.
+- useSelector() – Reads data from the Redux store.
+- useDispatch() – Dispatches actions to update the store.
+
+### Creating a Slice
+
+- The Slice is created using `createSlice` from '@redux/toolkit'.
+- The first argument it takes is:
+  1. name - The of name of the slice
+  2. initialState - The initial Data which will be stored in redux
+  3. reducers - The Functions that are used to communicate and update the redux store.
+
+### What is action in reducers
+
+- An action is something, as so what can be different types of action in a cart -
+  1. add an item in cart
+  2. remove an item from cart
+- It is kind of api's to communicate with redux store.
+
+### While exporting the following was done
+
+```javascript
+export const { addItem, removeItem, clearCart } = cartSlice.actions;
+
+export default cartSlice.reducer;
+```
+
+When we do createSlice this slice function will return an Object in this cartSlice and this cartSlice Object look like
+
+```
+{
+    actions: {
+        addItem
+    },
+    reducer
+}
+```
+
+So When we are doing `cartSlice.actions` we are taking out these actions individually and exporting it
+
+### Now I want to sjow the number of items in my cart
+
+We will use the `Selector`. Selector is nothing but a hook in React.
+
+This Selector gives a access to our redux store.
+
+### Now When I want to add items in my cart
+
+We will use `useDispatch`. It is also a hook in React.
+
+When I dispatch(addItem()). What redux does is that it creates an object
+
+{
+payload : what we pass in the arguments `dispatch(addItem())`
+}
+
+and it passes the object as a second argument in the slice file for that function `addItem: (state, action)`, it passes it as action

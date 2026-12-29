@@ -1,6 +1,14 @@
-import { IMG_URL } from '../utils/constants';
+import { useDispatch } from "react-redux";
+import { IMG_URL } from "../utils/constants";
+import { addItem } from "../utils/cartSlice";
 
 const ItemList = ({ items }) => {
+  const dispatch = useDispatch();
+
+  const handleAddItem = () => {
+    dispatch(addItem());
+  };
+
   return (
     <div>
       {items.map((item) => (
@@ -12,8 +20,8 @@ const ItemList = ({ items }) => {
             <div className="py-2">
               <span>{item?.card?.info?.name}</span>
               <span>
-                {' '}
-                - ₹{' '}
+                {" "}
+                - ₹{" "}
                 {item?.card?.info?.price
                   ? item?.card?.info?.price / 100
                   : item?.card?.info?.defaultPrice / 100}
@@ -23,7 +31,10 @@ const ItemList = ({ items }) => {
           </div>
           <div className="w-3/12 p-4">
             <div className="absolute">
-              <button className="p-2 bg-white shadow-lg rounded-lg mx-15 text-green-500">
+              <button
+                onClick={handleAddItem}
+                className="p-2 bg-white shadow-lg rounded-lg mx-15 text-green-500"
+              >
                 Add +
               </button>
             </div>
