@@ -1,12 +1,19 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const cartSlice = createSlice({
-  name: "cart",
+  name: 'cart',
   initialState: {
     items: [],
   },
   reducers: {
     addItem: (state, action) => {
+      // Vanilla(older) Redux => Don't Mutate State and returning was mandatory
+      // const newState = [...state];
+      // newState.items.push(action.payload);
+      // return newState;
+
+      // Redux Toolkit
+      // We have to mutate the state
       state.items.push(action.payload);
     },
     removeItem: (state) => {

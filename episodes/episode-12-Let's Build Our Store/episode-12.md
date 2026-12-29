@@ -150,3 +150,52 @@ payload : what we pass in the arguments `dispatch(addItem())`
 }
 
 and it passes the object as a second argument in the slice file for that function `addItem: (state, action)`, it passes it as action
+
+### IMPORTANT
+
+Difference between `onClick={() => handleAddItem(item)}`, `onClick={handleClick}` and `onClick={handleClick(item)}`
+
+**onClick={() => handleAddItem(item)}**
+
+- When Someone clicks the button, Then call the handleAddItem and give it this particular item.
+- This is useful when we want to pass our own arguments to a function when the button click happens.
+
+**onClick={handleAddItem}**
+
+- When Someone clicks the button, here, take this instruction and follow it.
+- This is useful when you don't need to pass your own arguments.
+
+**onClick={handleClick(item)}**
+
+- Execute the instruction right now, before anyone clicks the button.
+- This is generally not what you want for click handlers.
+
+## Points to be careful while using Redux
+
+**Whenever we are using selector make sure you are subscribing to the right portion of the store.**
+
+- If we don't subscribe to the right portion of the code then it will be a huge performance loss.
+- Why? I can also write something like
+
+```javascript
+const store = useSelector((store) => store);
+
+const cartItems = store.cart.items;
+```
+
+- But, this will be less efficient. Because, when you write like this, the store variable is subscribed to the redux store, so whenever anything changes inside the store then the store will be upadated if anything in our app changes and we don't want to subscribe to the updates of the whole store.
+- Always Subscribe to a small portion of the store.
+
+### Confusion between reducers and reducer
+
+- While creating an `app store`, `reducer` is one big `reducer` for our whole app. This `reducer` can have multiple small `reducers`.
+- But while writing a `Slice` we create multiple `reducers` so this word is `reducers`.
+
+### Earlier Redux used to tell not to Mutate the state.
+
+### So we have to do something like in the cartSlice.
+
+### But when redux Toolkit updated they made mutating the state compulsory.
+
+- But If I am mutating the state in new redux, then what is redux doing different. `Behind the scenes redux is still doing all that which I have written in cartSlice. But not asking developers to do it`.
+- Redux uses library `Immer JS` to do this. **So Immer library is kinda finding the difference between the original state, the mutated state and then gives us back the new state**.

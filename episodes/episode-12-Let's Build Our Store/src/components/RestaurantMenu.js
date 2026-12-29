@@ -6,12 +6,11 @@ import RestaurantCategory from './RestaurantCategory';
 
 const RestaurantMenu = () => {
   const { id } = useParams();
+  const [showIndex, setShowIndex] = useState(null);
 
   const resInfo = useRestaurantMenu(id);
 
   if (resInfo === null) return <Shimmer />;
-
-  const [showIndex, setShowIndex] = useState(null);
 
   const { name, cuisines, costForTwoMessage } =
     resInfo?.cards?.[0]?.card?.card?.info || {};
