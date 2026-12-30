@@ -1,7 +1,15 @@
 import { useContext } from 'react';
 import { IMG_URL } from '../utils/constants';
+import { useDispatch } from 'react-redux';
+import { addCartItems } from '../utils/cartSlice';
 
 const ProductCard = ({ data }) => {
+  const dispatch = useDispatch();
+
+  const handleAddToCart = (item) => {
+    dispatch(addCartItems(item));
+  };
+
   return (
     <div className="m-4 p-4 w-[220px] rounded-lg bg-gray-100 hover:bg-gray-200 cursor-pointer">
       <div>
@@ -13,7 +21,7 @@ const ProductCard = ({ data }) => {
         <h3 className="font-medium text-md"> ₹ {data.price}</h3>
         <p className="text-xs">Rating: {data.rating}</p>
         <button
-          // onClick={handleAddToCart}
+          onClick={() => handleAddToCart(data)}
           className="w-full bg-black text-white"
         >
           Cart +
